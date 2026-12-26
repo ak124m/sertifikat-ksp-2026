@@ -664,26 +664,7 @@
       const arrayRows = Array.isArray(studentDoc?.riwayat) ? studentDoc.riwayat : (Array.isArray(studentDoc?.kehadiran) ? studentDoc.kehadiran : []);
 
       let fallbackHtml = `
-        <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 fade-in">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Rekap Kehadiran KSP Ganjil 2026</h3>
-              <p class="text-[11px] text-slate-500 mt-0.5">
-                Cek rincian kehadiran sesi offline &amp; online Anda pada portal presensi MKWK.
-              </p>
-            </div>
-            <a
-              href="https://mkwk.org/rekapan/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-all shrink-0"
-            >
-              <span>Cek Presensi di Portal MKWK</span>
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
-          </div>
+
       `;
 
       if (arrayRows.length > 0) {
