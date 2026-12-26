@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>Portal E-Sertifikat Kuliah Sabtu Pagi</title>
+  <title>Portal E-Sertifikat KSP Ganjil 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans, Inter, Playfair Display & Cinzel -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +47,7 @@
     <!-- TAMPILAN 1: HALAMAN PENCARIAN AWAL (SEBELUM CEK NIM) — TINGGI 560PX   -->
     <!-- ===================================================================== -->
     <div id="initial-view" class="h-full bg-white rounded-[1.75rem] border border-slate-200/90 shadow-sm flex flex-col overflow-hidden fade-in">
-      <!-- Banner Utama -->
+      <!-- Banner Utama dengan Narasi Revisi Terbaru -->
       <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-6 py-7 sm:py-8 text-center text-white relative overflow-hidden shrink-0">
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#94a3b8 1px, transparent 1px); background-size: 16px 16px;"></div>
         <div class="relative z-10 max-w-2xl mx-auto">
@@ -58,7 +58,7 @@
             Portal Download Sertifikat
           </span>
           <h1 id="hero-event-title" class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-snug mb-2">
-            Kuliah Sabtu Pagi
+            KSP Ganjil 2026
           </h1>
           <p id="hero-event-subtitle" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl mx-auto">
             Masukkan Nomor Induk Mahasiswa (NIM) anda pada kolom di bawah ini untuk mengetahui status kelayakan dalam memperoleh sertifikat kegiatan.
@@ -107,7 +107,7 @@
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
-              <span>Cek Status & Sertifikat</span>
+              <span>Cek Status &amp; Sertifikat</span>
             </button>
           </div>
         </form>
@@ -120,7 +120,7 @@
           </div>
           <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
             <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center shrink-0">2</span>
-            <span>Periksa status kelayakan & rekap kehadiran.</span>
+            <span>Periksa status kelayakan &amp; rekap sesi kajian.</span>
           </div>
           <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
             <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center shrink-0">3</span>
@@ -184,9 +184,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getFirestore, doc, getDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // =========================================================================
-    // GANTI KONFIGURASI DI BAWAH DENGAN FIREBASE PROYEK KULIAH SABTU PAGI ANDA
-    // =========================================================================
+    // Konfigurasi Firebase Permanen: sertifikat-ksp-2026
     const DEFAULT_FIREBASE_CONFIG = {
   apiKey: "AIzaSyDUmbcs0T79jvnd_UbiZYjrDoNePx4titU",
   authDomain: "sertifikat-ksp-2026.firebaseapp.com",
@@ -208,9 +206,9 @@
       } catch (_) {}
     }
 
-    // Konfigurasi Default Desain Sertifikat
+    // Konfigurasi Default Desain Sertifikat (Teks revisi terbaru dikunci sebagai default utama)
     let templateConfig = {
-      eventTitle: "Kuliah Sabtu Pagi",
+      eventTitle: "KSP Ganjil 2026",
       eventSubtitle: "Masukkan Nomor Induk Mahasiswa (NIM) anda pada kolom di bawah ini untuk mengetahui status kelayakan dalam memperoleh sertifikat kegiatan.",
       templateUrl: "./template.png",
       templateBase64: "",
@@ -227,7 +225,7 @@
 
     function esc(v) {
       return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({
-        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[c]));
     }
 
@@ -260,16 +258,17 @@
     // Muat pengaturan tata letak sertifikat dengan cache sessionStorage (hemat kuota reads)
     async function loadCertificateSettings() {
       try {
-        const cacheKey = "ksp_tpl_settings_v1";
+        const cacheKey = "ksp_tpl_settings_v2";
         const cachedRaw = sessionStorage.getItem(cacheKey);
         let data = null;
 
         if (cachedRaw) {
           data = JSON.parse(cachedRaw);
         } else {
-          let snap = await getDoc(doc(db, "settings", "certificate_template"));
+          // Cek dokumen settings/template (utama) lalu fallback settings/certificate_template
+          let snap = await getDoc(doc(db, "settings", "template"));
           if (!snap.exists()) {
-            snap = await getDoc(doc(db, "settings", "template"));
+            snap = await getDoc(doc(db, "settings", "certificate_template"));
           }
           if (snap.exists()) {
             data = snap.data();
@@ -281,8 +280,13 @@
           templateConfig = {
             ...templateConfig,
             ...data,
-            eventTitle: data.eventTitle || "Kuliah Sabtu Pagi",
-            eventSubtitle: data.eventSubtitle || "Masukkan Nomor Induk Mahasiswa (NIM) anda pada kolom di bawah ini untuk mengetahui status kelayakan dalam memperoleh sertifikat kegiatan.",
+            // Pertahankan narasi revisi terbaru jika Firestore masih menyimpan teks lama
+            eventTitle: (data.eventTitle && !data.eventTitle.includes("Pembinaan AIK"))
+              ? data.eventTitle
+              : "KSP Ganjil 2026",
+            eventSubtitle: (data.eventSubtitle && data.eventSubtitle.includes("memperoleh sertifikat kegiatan"))
+              ? data.eventSubtitle
+              : "Masukkan Nomor Induk Mahasiswa (NIM) anda pada kolom di bawah ini untuk mengetahui status kelayakan dalam memperoleh sertifikat kegiatan.",
             nameConfig: { ...templateConfig.nameConfig, ...(data.nameConfig || {}) },
             nimConfig: { ...templateConfig.nimConfig, ...(data.nimConfig || {}) },
             predikatConfig: { ...templateConfig.predikatConfig, ...(data.predikatConfig || {}) },
@@ -339,7 +343,7 @@
 
       ctx.fillStyle = "#0f172a";
       ctx.font = "800 54px 'Playfair Display', Georgia, serif";
-      ctx.fillText(templateConfig.eventTitle || "Kuliah Sabtu Pagi", w / 2, 315);
+      ctx.fillText(templateConfig.eventTitle || "KSP Ganjil 2026", w / 2, 315);
 
       ctx.fillStyle = "#64748b";
       ctx.font = "500 28px 'Plus Jakarta Sans', Inter, sans-serif";
@@ -354,10 +358,10 @@
 
       ctx.fillStyle = "#475569";
       ctx.font = "600 24px 'Plus Jakarta Sans', Inter, sans-serif";
-      ctx.fillText("Panitia Pelaksana Kuliah Sabtu Pagi", w / 2, h - 175);
+      ctx.fillText("Panitia Pelaksana KSP Ganjil 2026", w / 2, h - 175);
     }
 
-    // Off-screen Canvas Generator 2000x1414 (mencetak NIM tanpa awalan "NIM:")
+    // Off-screen Canvas Generator 2000x1414 (Tersembunyi dari layar, mencetak NIM tanpa awalan "NIM:")
     async function generateOffscreenCertificateCanvas(student) {
       await document.fonts.ready;
 
@@ -411,6 +415,7 @@
         drawField(student.no_sertifikat, templateConfig.nomorConfig, false);
       }
       drawField(student.nama || "", templateConfig.nameConfig, true);
+      // Cetak angka NIM saja secara langsung tanpa awalan "NIM:"
       drawField(String(student.nim || ""), templateConfig.nimConfig, false);
       if (student.predikat) {
         drawField(student.predikat, templateConfig.predikatConfig, false);
@@ -439,7 +444,7 @@
         const dataUrl = canvas.toDataURL("image/png", 1.0);
         const link = document.createElement("a");
         const safeName = (currentStudent.nama || "Mahasiswa").replace(/[^a-zA-Z0-9_-]/g, "_");
-        link.download = `Sertifikat_KSP_${currentStudent.nim}_${safeName}.png`;
+        link.download = `Sertifikat_${currentStudent.nim}_${safeName}.png`;
         link.href = dataUrl;
         document.body.appendChild(link);
         link.click();
@@ -468,7 +473,7 @@
         const pdfH = pdf.internal.pageSize.getHeight();
         pdf.addImage(imgData, "JPEG", 0, 0, pdfW, pdfH);
         const safeName = (currentStudent.nama || "Mahasiswa").replace(/[^a-zA-Z0-9_-]/g, "_");
-        pdf.save(`Sertifikat_KSP_${currentStudent.nim}_${safeName}.pdf`);
+        pdf.save(`Sertifikat_${currentStudent.nim}_${safeName}.pdf`);
         showToast("Sertifikat PDF berhasil diunduh!");
         trackDownloadCount(currentStudent.nim);
       } catch (err) {
@@ -480,7 +485,7 @@
     }
 
     // =========================================================================
-    // INTEGRASI REKAP KEHADIRAN (MKWK / KULIAH SABTU PAGI)
+    // INTEGRASI REKAP KEHADIRAN KAJIAN (MKWK / KSP)
     // =========================================================================
     const BULAN_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
     const HARI_ID = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
@@ -617,7 +622,7 @@
       container.innerHTML = `
         <div class="bg-white border border-slate-200/80 rounded-2xl p-4 flex items-center justify-center gap-2.5 text-xs font-bold text-slate-500">
           <div class="w-4 h-4 border-2 border-blue-600/25 border-t-blue-600 rounded-full animate-spin"></div>
-          <span>Memuat rekap kehadiran Kuliah Sabtu Pagi...</span>
+          <span>Memuat rekap kehadiran kajian MKWK...</span>
         </div>
       `;
 
@@ -639,7 +644,7 @@
             container.innerHTML = `
               <div class="space-y-3 fade-in">
                 <div class="flex items-center justify-between px-1">
-                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Rekap Kehadiran (MKWK)</h3>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Rekap Kehadiran Kajian (MKWK)</h3>
                   <a href="https://mkwk.org/rekapan/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-600 hover:underline">
                     Portal MKWK ↗
                   </a>
@@ -654,7 +659,7 @@
         }
       } catch (_) {}
 
-      // 2. Fallback: Data rekap dari Firestore + Tautan ke mkwk.org/rekapan
+      // 2. Fallback: Data rekap dari Firestore (array riwayat/kehadiran atau string rekap_kehadiran) + Tautan ke mkwk.org/rekapan
       const manualRows = parseFirestoreRekapString(studentDoc?.rekap_kehadiran || "");
       const arrayRows = Array.isArray(studentDoc?.riwayat) ? studentDoc.riwayat : (Array.isArray(studentDoc?.kehadiran) ? studentDoc.kehadiran : []);
 
@@ -662,9 +667,9 @@
         <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 fade-in">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Rekap Kehadiran Kuliah Sabtu Pagi</h3>
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Rekap Kehadiran KSP Ganjil 2026</h3>
               <p class="text-[11px] text-slate-500 mt-0.5">
-                Cek rincian kehadiran sesi offline & online Anda pada portal presensi MKWK.
+                Cek rincian kehadiran sesi offline &amp; online Anda pada portal presensi MKWK.
               </p>
             </div>
             <a
@@ -768,6 +773,7 @@
 
       try {
         const attendancePromise = loadAndRenderAttendance(cleanNim, null);
+        // Hanya membaca 1 dokumen tunggal sesuai NIM (hemat kuota Firestore)
         const docSnap = await getDoc(doc(db, "students", cleanNim));
 
         if (!docSnap.exists()) {
@@ -840,6 +846,7 @@
           return;
         }
 
+        // Status Berhak: Tanpa Preview Canvas di Layar, Langsung Kartu Identitas + Tombol Unduh PNG & PDF
         statusBox.innerHTML = `
           <div class="bg-white border border-emerald-200 rounded-2xl overflow-hidden shadow-xs fade-in">
             <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-4 sm:px-5 py-4 text-white flex flex-wrap items-center justify-between gap-3">
@@ -863,6 +870,7 @@
               </div>
             </div>
 
+            <!-- Bar Tombol Unduh Langsung (Resolusi Tinggi 2000x1414) -->
             <div class="p-4 bg-emerald-50/40 flex flex-col sm:flex-row items-center justify-between gap-3">
               <p class="text-[11px] font-semibold text-slate-600">
                 Sertifikat siap diunduh dalam format gambar atau dokumen siap cetak:
