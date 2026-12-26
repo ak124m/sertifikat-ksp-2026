@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>Admin Dashboard — Pengelola E-Sertifikat Kuliah Sabtu Pagi</title>
+  <title>Admin Dashboard — Pengelola E-Sertifikat KSP Ganjil 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,7 +29,9 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-600 selection:text-white">
 
-  <!-- 1. LAYAR LOGIN ADMIN -->
+  <!-- ======================================================================= -->
+  <!-- 1. LAYAR LOGIN ADMIN (BERSIH & PERMANEN)                                -->
+  <!-- ======================================================================= -->
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
     <div class="w-full max-w-md bg-white rounded-[2rem] shadow-2xl border border-slate-200/80 overflow-hidden fade-in">
       <div class="bg-slate-900 px-8 py-8 text-center text-white relative overflow-hidden">
@@ -43,25 +45,43 @@
           <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider mb-2">
             Portal Admin
           </span>
-          <h1 class="text-xl font-black tracking-tight">E-Sertifikat Kuliah Sabtu Pagi</h1>
-          <p class="text-xs text-slate-400 mt-1">Dashboard Pengelola Data & Desain</p>
+          <h1 class="text-xl font-black tracking-tight">E-Sertifikat KSP Ganjil 26</h1>
+          <p class="text-xs text-slate-400 mt-1">Kajian Al-Quran Maghrib Isla'</p>
         </div>
       </div>
 
       <form id="login-form" class="p-8 space-y-5">
         <div>
           <label for="login-email" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Email Administrator</label>
-          <input type="email" id="login-email" required autocomplete="email" placeholder="admin@umm.ac.id" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-4 focus:ring-slate-900/10 focus:border-slate-900 transition-all" />
+          <input
+            type="email"
+            id="login-email"
+            required
+            autocomplete="email"
+            placeholder="admin@umm.ac.id"
+            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-4 focus:ring-slate-900/10 focus:border-slate-900 transition-all"
+          />
         </div>
 
         <div>
           <label for="login-password" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Kata Sandi</label>
-          <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-4 focus:ring-slate-900/10 focus:border-slate-900 transition-all" />
+          <input
+            type="password"
+            id="login-password"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-4 focus:ring-slate-900/10 focus:border-slate-900 transition-all"
+          />
         </div>
 
         <div id="login-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-700"></div>
 
-        <button type="submit" id="login-submit-btn" class="w-full py-3.5 px-5 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-slate-900/15 transition-all flex items-center justify-center gap-2 text-sm cursor-pointer">
+        <button
+          type="submit"
+          id="login-submit-btn"
+          class="w-full py-3.5 px-5 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-slate-900/15 transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
+        >
           <span>Masuk ke Dashboard Pengelola</span>
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -71,9 +91,12 @@
     </div>
   </div>
 
-  <!-- 2. DASHBOARD UTAMA ADMIN -->
+  <!-- ======================================================================= -->
+  <!-- 2. DASHBOARD UTAMA ADMIN (MODE HEMAT KUOTA)                             -->
+  <!-- ======================================================================= -->
   <div id="dashboard-screen" class="hidden min-h-screen flex flex-col">
 
+    <!-- Top Navigation Bar -->
     <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -84,15 +107,16 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-sm sm:text-base font-black tracking-tight">Pengelola E-Sertifikat Kuliah Sabtu Pagi</h1>
+              <h1 class="text-sm sm:text-base font-black tracking-tight">Pengelola E-Sertifikat KSP Ganjil 2026</h1>
               <span class="hidden md:inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-extrabold uppercase">
                 Mode Hemat Kuota
               </span>
             </div>
-            <p id="admin-user-email" class="text-[11px] text-slate-400 font-medium">Terhubung ke Firebase</p>
+            <p id="admin-user-email" class="text-[11px] text-slate-400 font-medium">Terhubung: sertifikat-ksp-2026</p>
           </div>
         </div>
 
+        <!-- Indikator Pemakaian Reads Sesi Ini & Tombol Aksi -->
         <div class="flex items-center gap-2.5 flex-wrap">
           <div id="quota-meter-badge" title="Estimasi jumlah pembacaan dokumen Firestore pada sesi ini (Batas gratis: 50.000/hari)" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 flex items-center gap-2 text-xs">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -112,6 +136,7 @@
         </div>
       </div>
 
+      <!-- Tab Navigasi -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 border-t border-slate-800/80 pt-2">
         <button id="tab-btn-students" class="px-4 py-2.5 text-xs font-extrabold border-b-2 border-emerald-400 text-white transition-all cursor-pointer">
           1. Data Mahasiswa & Impor CSV
@@ -122,10 +147,15 @@
       </div>
     </header>
 
+    <!-- Main Content Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-      <!-- TAB 1: DATA MAHASISWA -->
+      <!-- =================================================================== -->
+      <!-- TAB 1: DATA MAHASISWA (PAGINASI 50 BARIS & ANTI-DUPLIKAT)           -->
+      <!-- =================================================================== -->
       <section id="tab-panel-students" class="space-y-6 fade-in">
+
+        <!-- Kartu Statistik Agregasi Server (Hemat Kuota: ~3 Reads Total!) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
             <div class="flex items-center justify-between">
@@ -164,6 +194,7 @@
           </div>
         </div>
 
+        <!-- Panel Impor Massal CSV / Excel & Utilitas Pembersihan -->
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
           <div class="px-5 py-4 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -184,6 +215,7 @@
           </div>
 
           <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Opsi A: Upload File CSV -->
             <div class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-5 text-center transition-all bg-slate-50/50 flex flex-col justify-center">
               <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -198,9 +230,15 @@
               </label>
             </div>
 
+            <!-- Opsi B: Copy-Paste Langsung dari Excel -->
             <div class="flex flex-col">
               <label for="paste-excel-area" class="text-xs font-extrabold text-slate-700 mb-1.5">Atau Tempel (Copy-Paste) Langsung dari Excel / Spreadsheet:</label>
-              <textarea id="paste-excel-area" rows="4" placeholder="Tempel baris tabel dari Excel di sini (termasuk baris header: NIM, Nama, Status, Predikat, No_Sertifikat, Alasan_Kendala)..." class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-800 focus:bg-white focus:outline-none focus:border-slate-900 transition-all"></textarea>
+              <textarea
+                id="paste-excel-area"
+                rows="4"
+                placeholder="Tempel baris tabel dari Excel di sini (termasuk baris header: NIM, Nama, Status, Predikat, No_Sertifikat, Alasan_Kendala)..."
+                class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-800 focus:bg-white focus:outline-none focus:border-slate-900 transition-all"
+              ></textarea>
               <div class="mt-2.5 flex justify-end">
                 <button id="analyze-paste-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all cursor-pointer">
                   Analisis & Filter Data Tempelan
@@ -209,6 +247,7 @@
             </div>
           </div>
 
+          <!-- Progress Bar Batch Operasi -->
           <div id="batch-progress-box" class="hidden px-5 pb-5">
             <div class="bg-slate-900 text-white rounded-xl p-4">
               <div class="flex justify-between text-xs font-bold mb-2">
@@ -222,11 +261,18 @@
           </div>
         </div>
 
+        <!-- Tabel Data Mahasiswa (Paginasi 50 Baris & Pencarian Server-Side) -->
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
           <div class="p-4 sm:p-5 border-b border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Pencarian Server-Side (Hemat Kuota) -->
             <form id="server-search-form" class="flex flex-wrap items-center gap-2 flex-1">
               <div class="relative flex-1 min-w-[220px] max-w-md">
-                <input type="text" id="search-query-input" placeholder="Cari NIM persis atau awalan NIM / Nama..." class="w-full pl-3.5 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:border-slate-900" />
+                <input
+                  type="text"
+                  id="search-query-input"
+                  placeholder="Cari NIM persis atau awalan NIM / Nama..."
+                  class="w-full pl-3.5 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:border-slate-900"
+                />
                 <button type="button" id="reset-search-btn" title="Reset Pencarian" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
               </div>
               <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
@@ -234,6 +280,7 @@
               </button>
             </form>
 
+            <!-- Filter Status & Tombol Tambah / Export -->
             <div class="flex flex-wrap items-center gap-2">
               <select id="status-filter-select" class="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none">
                 <option value="all">Semua Status (50/hal)</option>
@@ -255,11 +302,13 @@
             </div>
           </div>
 
+          <!-- Info Bar Halaman Aktif -->
           <div class="px-5 py-2.5 bg-slate-50/80 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-500">
             <span id="table-mode-info">Menampilkan Halaman 1 (maksimal 50 data per halaman untuk menghemat kuota reads).</span>
             <span id="table-page-badge" class="font-extrabold text-slate-700">Halaman 1</span>
           </div>
 
+          <!-- Tabel -->
           <div class="overflow-x-auto custom-scroll">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -280,6 +329,7 @@
             </table>
           </div>
 
+          <!-- Navigasi Paginasi Cursor (Prev / Next) -->
           <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between gap-3">
             <button id="prev-page-btn" type="button" disabled class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 cursor-pointer">
               ← Halaman Sebelumnya
@@ -292,16 +342,20 @@
         </div>
       </section>
 
-      <!-- TAB 2: DESAINER TEMPLATE SERTIFIKAT -->
+      <!-- =================================================================== -->
+      <!-- TAB 2: DESAINER TEMPLATE SERTIFIKAT (LIVE CANVAS 2000 x 1414)       -->
+      <!-- =================================================================== -->
       <section id="tab-panel-template" class="hidden space-y-6 fade-in">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
+          <!-- Panel Kontrol Kiri (5 Kolom) -->
           <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-5">
             <div>
               <h2 class="text-base font-black text-slate-900">Pengaturan Desain & Koordinat Sertifikat</h2>
               <p class="text-xs text-slate-500 mt-0.5">Angka NIM tercetak langsung tanpa awalan teks "NIM:".</p>
             </div>
 
+            <!-- Identitas Acara -->
             <div class="space-y-3">
               <div>
                 <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Judul Kegiatan</label>
@@ -313,6 +367,7 @@
               </div>
             </div>
 
+            <!-- Unggah Gambar Template Langsung atau URL -->
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold text-slate-800">Background Template (2000 × 1414 px)</span>
@@ -333,6 +388,7 @@
               </div>
             </div>
 
+            <!-- Font & Koordinat Teks -->
             <div class="space-y-4">
               <div class="grid grid-cols-2 gap-3">
                 <div>
@@ -350,6 +406,7 @@
                 </div>
               </div>
 
+              <!-- Nama -->
               <div class="p-3 rounded-xl border border-slate-200 space-y-2">
                 <p class="text-xs font-extrabold text-slate-800">1. Posisi & Gaya Nama Mahasiswa</p>
                 <div class="grid grid-cols-4 gap-2 text-[11px]">
@@ -360,6 +417,7 @@
                 </div>
               </div>
 
+              <!-- NIM (Tanpa prefix NIM:) -->
               <div class="p-3 rounded-xl border border-slate-200 space-y-2">
                 <p class="text-xs font-extrabold text-slate-800">2. Angka NIM (Tanpa Awalan "NIM:")</p>
                 <div class="grid grid-cols-4 gap-2 text-[11px]">
@@ -370,6 +428,7 @@
                 </div>
               </div>
 
+              <!-- Predikat -->
               <div class="p-3 rounded-xl border border-slate-200 space-y-2">
                 <p class="text-xs font-extrabold text-slate-800">3. Predikat / Peran</p>
                 <div class="grid grid-cols-4 gap-2 text-[11px]">
@@ -380,6 +439,7 @@
                 </div>
               </div>
 
+              <!-- Nomor Sertifikat -->
               <div class="p-3 rounded-xl border border-slate-200 space-y-2">
                 <p class="text-xs font-extrabold text-slate-800">4. Nomor Sertifikat</p>
                 <div class="grid grid-cols-4 gap-2 text-[11px]">
@@ -396,6 +456,7 @@
             </button>
           </div>
 
+          <!-- Pratinjau Kanvas Langsung Kanan (7 Kolom) -->
           <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
             <div class="flex items-center justify-between">
               <div>
@@ -417,7 +478,9 @@
     </main>
   </div>
 
-  <!-- MODAL 1: ANALISIS PRA-IMPOR -->
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: ANALISIS PRA-IMPOR & FILTER ANTI-DUPLIKAT (3 MODE)             -->
+  <!-- ======================================================================= -->
   <div id="preimport-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -482,7 +545,9 @@
     </div>
   </div>
 
-  <!-- MODAL 2: TAMBAH / EDIT MAHASISWA -->
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: TAMBAH / EDIT MAHASISWA TUNGGAL                                -->
+  <!-- ======================================================================= -->
   <div id="student-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -517,7 +582,7 @@
           </div>
           <div>
             <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Nomor Sertifikat</label>
-            <input type="text" id="sm-nomor" placeholder="0001/KSP/2026" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono" />
+            <input type="text" id="sm-nomor" placeholder="0001/KSP-TT/2026" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono" />
           </div>
         </div>
 
@@ -539,7 +604,9 @@
     </div>
   </div>
 
-  <!-- MODAL 3: KONFIRMASI KUSTOM -->
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: KONFIRMASI KUSTOM (PENGGANTI ALERT/CONFIRM BROWSER)            -->
+  <!-- ======================================================================= -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 p-6 space-y-4 fade-in">
       <h3 id="confirm-modal-title" class="text-base font-black text-slate-900">Konfirmasi Tindakan</h3>
@@ -554,17 +621,18 @@
   <!-- Toast Notifikasi -->
   <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-bold"></div>
 
+  <!-- ======================================================================= -->
+  <!-- FIREBASE MODULAR SDK v11.6.1 & LOGIKA MODE HEMAT KUOTA                  -->
+  <!-- ======================================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc,
-      query, where, limit, startAfter, writeBatch, getCountFromServer
+      query, where, orderBy, limit, startAfter, writeBatch, getCountFromServer
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // =========================================================================
-    // GANTI KONFIGURASI DI BAWAH DENGAN FIREBASE PROYEK KULIAH SABTU PAGI ANDA
-    // =========================================================================
+    // Konfigurasi Firebase Permanen: sertifikat-ksp-2026
     const DEFAULT_FIREBASE_CONFIG = {
   apiKey: "AIzaSyDUmbcs0T79jvnd_UbiZYjrDoNePx4titU",
   authDomain: "sertifikat-ksp-2026.firebaseapp.com",
@@ -578,6 +646,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    // Penghitung Estimasi Reads Sesi Ini
     let sessionReads = 0;
     function addReads(count) {
       sessionReads += Math.max(0, Number(count) || 0);
@@ -585,18 +654,20 @@
       if (el) el.textContent = sessionReads.toLocaleString("id-ID");
     }
 
+    // State Paginasi & Pencarian Server-Side (50 data per halaman)
     const PAGE_SIZE = 50;
     let currentPage = 1;
-    let pageCursors = [null];
+    let pageCursors = [null]; // index 0 = null (halaman 1), index 1 = lastDoc halaman 1, dst.
     let currentRows = [];
     let currentFilterStatus = "all";
     let currentSearchQuery = "";
     let pendingParsedStudents = [];
     let editingNim = null;
 
+    // Default Template Config
     let templateConfig = {
-      eventTitle: "Kuliah Sabtu Pagi",
-      eventSubtitle: "Masukkan Nomor Induk Mahasiswa (NIM) anda pada kolom di bawah ini untuk mengetahui status kelayakan dalam memperoleh sertifikat kegiatan.",
+      eventTitle: "Kajian KSP & Pembinaan AIK 2026",
+      eventSubtitle: "Masukkan Nomor Induk Mahasiswa (NIM) Anda untuk mengecek status kelayakan, rincian kehadiran kajian, dan mengunduh sertifikat resmi.",
       templateUrl: "",
       templateBase64: "",
       fontUrl: "",
@@ -609,13 +680,15 @@
 
     function esc(v) {
       return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({
-        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[c]));
     }
 
+    // Normalisasi NIM Ketat (Hapus spasi, tanda petik Excel, tanda hubung, dll.)
     function normalizeNim(raw) {
       let s = String(raw == null ? "" : raw).trim();
       if (s.startsWith("'")) s = s.slice(1);
+      // Tangani notasi ilmiah Excel seperti 2.0261E+14 jika terbaca sebagai string eksponensial
       if (/^\d+(\.\d+)?[eE]\+\d+$/.test(s)) {
         const num = Number(s);
         if (!Number.isNaN(num)) s = num.toFixed(0);
@@ -657,11 +730,14 @@
       });
     }
 
+    // =========================================================================
+    // AUTENTIKASI FIREBASE
+    // =========================================================================
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("dashboard-screen").classList.remove("hidden");
-        document.getElementById("admin-user-email").textContent = `Admin: ${user.email} • Proyek: ${DEFAULT_FIREBASE_CONFIG.projectId}`;
+        document.getElementById("admin-user-email").textContent = `Admin: ${user.email} • Proyek: sertifikat-ksp-2026`;
         await Promise.all([
           refreshAggregationStats(),
           loadStudentsPage(1),
@@ -700,6 +776,9 @@
       showToast("Berhasil keluar dari Dashboard Admin.");
     });
 
+    // =========================================================================
+    // STATISTIK SERVER AGGREGATION (HEMAT KUOTA: ~3 READS)
+    // =========================================================================
     async function refreshAggregationStats() {
       try {
         const colRef = collection(db, "students");
@@ -708,6 +787,7 @@
           getCountFromServer(query(colRef, where("berhak", "==", true))),
           getCountFromServer(query(colRef, where("berhak", "==", false)))
         ]);
+        // Aggregation query hanya dihitung 1 read per 1000 entri indeks (minimal 3 reads)
         addReads(Math.max(3, Math.ceil(totalSnap.data().count / 1000) * 3));
 
         document.getElementById("stat-total").textContent = totalSnap.data().count.toLocaleString("id-ID");
@@ -721,6 +801,9 @@
       }
     }
 
+    // =========================================================================
+    // MUAT HALAMAN TABEL (MAKSIMAL 50 DOKUMEN PER HALAMAN)
+    // =========================================================================
     async function loadStudentsPage(pageNumber = 1) {
       const tbody = document.getElementById("students-table-body");
       const infoEl = document.getElementById("table-mode-info");
@@ -734,17 +817,20 @@
       try {
         const colRef = collection(db, "students");
 
+        // Mode 1: Pencarian Server-Side Aktif
         if (currentSearchQuery) {
           const cleanQ = normalizeNim(currentSearchQuery);
           const rawLower = currentSearchQuery.trim().toLowerCase();
           let results = [];
 
+          // Cek exact doc ID terlebih dahulu (1 read!)
           if (cleanQ) {
             const exactSnap = await getDoc(doc(db, "students", cleanQ));
             addReads(1);
             if (exactSnap.exists()) {
               results.push({ id: exactSnap.id, ...exactSnap.data() });
             } else {
+              // Prefix query pada field 'nim' (maks 30 reads)
               const prefixSnap = await getDocs(
                 query(colRef, where("nim", ">=", cleanQ), where("nim", "<=", cleanQ + "\uf8ff"), limit(30))
               );
@@ -753,6 +839,7 @@
             }
           }
 
+          // Jika belum ketemu lewat NIM, cari prefix pada field 'nama_lower' (maks 30 reads)
           if (results.length === 0 && rawLower.length >= 2) {
             const nameSnap = await getDocs(
               query(colRef, where("nama_lower", ">=", rawLower), where("nama_lower", "<=", rawLower + "\uf8ff"), limit(30))
@@ -771,7 +858,10 @@
           return;
         }
 
-        if (pageNumber === 1) pageCursors = [null];
+        // Mode 2: Paginasi Normal 50 Baris per Halaman
+        if (pageNumber === 1) {
+          pageCursors = [null];
+        }
         currentPage = pageNumber;
         const cursor = pageCursors[currentPage - 1] || null;
 
@@ -781,7 +871,9 @@
         } else if (currentFilterStatus === "ineligible") {
           constraints.push(where("berhak", "==", false));
         }
-        if (cursor) constraints.push(startAfter(cursor));
+        if (cursor) {
+          constraints.push(startAfter(cursor));
+        }
         constraints.push(limit(PAGE_SIZE));
 
         const q = query(colRef, ...constraints);
@@ -834,9 +926,16 @@
             </td>
             <td class="px-4 py-3 font-bold text-slate-900">${esc(r.nama || "-")}</td>
             <td class="px-4 py-3 whitespace-nowrap">
-              <button type="button" data-toggle-id="${esc(r.id)}" data-current-berhak="${berhak}" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all cursor-pointer ${
-                berhak ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200" : "bg-amber-100 text-amber-800 hover:bg-amber-200"
-              }">
+              <button
+                type="button"
+                data-toggle-id="${esc(r.id)}"
+                data-current-berhak="${berhak}"
+                class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all cursor-pointer ${
+                  berhak
+                    ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200"
+                    : "bg-amber-100 text-amber-800 hover:bg-amber-200"
+                }"
+              >
                 ${berhak ? "✓ Berhak Unduh" : "✕ Belum Berhak"}
               </button>
             </td>
@@ -854,6 +953,7 @@
       }).join("");
     }
 
+    // Delegasi Klik Aksi Baris Tabel
     document.getElementById("students-table-body").addEventListener("click", async (e) => {
       const toggleBtn = e.target.closest("[data-toggle-id]");
       if (toggleBtn) {
@@ -899,6 +999,7 @@
       }
     });
 
+    // Event Paginasi, Pencarian & Filter Status
     document.getElementById("prev-page-btn").addEventListener("click", () => {
       if (currentPage > 1) loadStudentsPage(currentPage - 1);
     });
@@ -921,7 +1022,9 @@
     document.getElementById("server-search-form").addEventListener("submit", (e) => {
       e.preventDefault();
       currentSearchQuery = document.getElementById("search-query-input").value.trim();
-      if (currentSearchQuery) document.getElementById("reset-search-btn").classList.remove("hidden");
+      if (currentSearchQuery) {
+        document.getElementById("reset-search-btn").classList.remove("hidden");
+      }
       loadStudentsPage(1);
     });
 
@@ -932,6 +1035,9 @@
       loadStudentsPage(1);
     });
 
+    // =========================================================================
+    // MODAL TAMBAH / EDIT MAHASISWA TUNGGAL
+    // =========================================================================
     function openStudentModal(row = null) {
       editingNim = row ? row.id : null;
       document.getElementById("student-modal-title").textContent = row ? `Edit Mahasiswa (${row.id})` : "Tambah Mahasiswa Baru";
@@ -987,6 +1093,9 @@
       }
     });
 
+    // =========================================================================
+    // PARSER CSV / EXCEL & FILTER ANTI-DUPLIKAT BERLAPIS
+    // =========================================================================
     function parseTabularText(text) {
       const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       if (!lines.length) return { rawCount: 0, uniqueStudents: [], dupCount: 0 };
@@ -1001,8 +1110,12 @@
         for (let i = 0; i < line.length; i++) {
           const ch = line[i];
           if (ch === '"') {
-            if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
-            else inQuotes = !inQuotes;
+            if (inQuotes && line[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
           } else if (ch === delimiter && !inQuotes) {
             result.push(cur.trim());
             cur = "";
@@ -1037,7 +1150,9 @@
         if (!cleanNim || !nama) continue;
 
         rawCount++;
-        if (mapByNim.has(cleanNim)) dupCount++;
+        if (mapByNim.has(cleanNim)) {
+          dupCount++;
+        }
 
         const rawStatus = String(idxStatus >= 0 ? (cols[idxStatus] ?? "true") : "true").trim().toLowerCase();
         const isBerhak = !["false", "0", "tidak", "tidak berhak", "belum", "belum berhak", "gagal", "no"].includes(rawStatus);
@@ -1055,7 +1170,11 @@
         });
       }
 
-      return { rawCount, uniqueStudents: Array.from(mapByNim.values()), dupCount };
+      return {
+        rawCount,
+        uniqueStudents: Array.from(mapByNim.values()),
+        dupCount
+      };
     }
 
     function openPreImportAnalysis(text) {
@@ -1083,12 +1202,14 @@
     });
 
     document.getElementById("analyze-paste-btn").addEventListener("click", () => {
-      openPreImportAnalysis(document.getElementById("paste-excel-area").value);
+      const txt = document.getElementById("paste-excel-area").value;
+      openPreImportAnalysis(txt);
     });
 
     document.getElementById("close-preimport-btn").addEventListener("click", () => document.getElementById("preimport-modal").classList.add("hidden"));
     document.getElementById("cancel-preimport-btn").addEventListener("click", () => document.getElementById("preimport-modal").classList.add("hidden"));
 
+    // Eksekusi Batch Impor (450 dokumen per commit)
     document.getElementById("confirm-import-btn").addEventListener("click", async () => {
       if (!pendingParsedStudents.length) return;
       const mode = document.querySelector('input[name="import-mode"]:checked')?.value || "upsert";
@@ -1129,7 +1250,9 @@
         for (let i = 0; i < toWrite.length; i += CHUNK) {
           const slice = toWrite.slice(i, i + CHUNK);
           const batch = writeBatch(db);
-          slice.forEach(st => batch.set(doc(db, "students", st.nim), st, { merge: true }));
+          slice.forEach(st => {
+            batch.set(doc(db, "students", st.nim), st, { merge: true });
+          });
           await batch.commit();
 
           const done = Math.min(i + slice.length, toWrite.length);
@@ -1150,6 +1273,7 @@
       }
     });
 
+    // Helper Hapus Semua Dokumen Koleksi Students
     async function deleteAllStudentsCollection(onProgress) {
       const snap = await getDocs(collection(db, "students"));
       addReads(snap.size || 1);
@@ -1164,6 +1288,7 @@
       }
     }
 
+    // Tombol Hapus Semua Data
     document.getElementById("delete-all-btn").addEventListener("click", async () => {
       const ok = await showConfirmModal(
         "Hapus Seluruh Data Mahasiswa?",
@@ -1193,6 +1318,7 @@
       }
     });
 
+    // Tombol Pindai & Bersihkan Duplikat (On-Demand)
     document.getElementById("scan-duplicates-btn").addEventListener("click", async () => {
       const ok = await showConfirmModal(
         "Pindai & Bersihkan Duplikat (On-Demand)?",
@@ -1229,6 +1355,7 @@
           const hasNonStandard = items.some(it => it.id !== cleanNim);
           if (items.length <= 1 && !hasNonStandard) return;
 
+          // Gabungkan data terbaik
           const best = items.find(it => it.id === cleanNim)?.data || items[0].data;
           const berhakAny = items.some(it => it.data.berhak === true);
           const merged = {
@@ -1278,21 +1405,23 @@
       }
     });
 
+    // Unduh Contoh Template CSV
     document.getElementById("download-csv-template-btn").addEventListener("click", () => {
       const sample = [
         "NIM,Nama,Status,Predikat,No_Sertifikat,Alasan_Kendala",
-        "202610010110001,Muhammad Rafiafryansyah,Berhak,Peserta Aktif,0001/KSP/2026,",
+        "202610010110001,Muhammad Rafiafryansyah,Berhak,Peserta Aktif,0001/KSP-TT/2026,",
         "202610010110002,Siti Khadijah,Tidak Berhak,Peserta Aktif,,Sesi offline belum memenuhi syarat minimal"
       ].join("\n");
       const blob = new Blob([sample], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Template_Mahasiswa_KSP_2026.csv";
+      a.download = "Template_Mahasiswa_KSP2026.csv";
       a.click();
       URL.revokeObjectURL(url);
     });
 
+    // Export CSV dengan Peringatan Kuota
     document.getElementById("export-csv-btn").addEventListener("click", async () => {
       const ok = await showConfirmModal(
         "Export Seluruh Data ke CSV?",
@@ -1330,6 +1459,9 @@
       }
     });
 
+    // =========================================================================
+    // TAB 2: DESAINER TEMPLATE SERTIFIKAT (LIVE CANVAS TANPA AWALAN "NIM:")
+    // =========================================================================
     const tabBtnStudents = document.getElementById("tab-btn-students");
     const tabBtnTemplate = document.getElementById("tab-btn-template");
     const tabPanelStudents = document.getElementById("tab-panel-students");
@@ -1432,6 +1564,7 @@
       templateConfig.nomorConfig.color = document.getElementById("cfg-num-color").value;
     }
 
+    // Kompresi Gambar Template Langsung (< 850 KB agar muat 1MB limit Firestore)
     document.getElementById("tpl-image-file").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1517,14 +1650,17 @@
         ctx.fillText(text, x, y);
       };
 
-      drawText("No: 0001/KSP/2026", templateConfig.nomorConfig, false);
+      // Render Nomor, Nama, NIM (angka saja tanpa awalan "NIM:"), dan Predikat
+      drawText("No: 0001/KSP-TT/2026", templateConfig.nomorConfig, false);
       drawText("Erra Sanchez Zaneta", templateConfig.nameConfig, true);
       drawText("202610010110029", templateConfig.nimConfig, false);
       drawText("Peserta Aktif", templateConfig.predikatConfig, false);
     }
 
     document.querySelectorAll("#tab-panel-template input, #tab-panel-template select, #tab-panel-template textarea").forEach(el => {
-      if (el.type !== "file") el.addEventListener("input", renderLiveDesignerCanvas);
+      if (el.type !== "file") {
+        el.addEventListener("input", renderLiveDesignerCanvas);
+      }
     });
 
     document.getElementById("refresh-preview-btn").addEventListener("click", renderLiveDesignerCanvas);
