@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Portal E-Sertifikat Kuliah Sabtu Pagi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Playfair Display & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- jsPDF untuk ekspor dokumen PDF resolusi cetak -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    /* Mengunci tinggi halaman tepat 560px agar stabil di dalam iframe WordPress */
+    html, body {
+      height: 560px;
+      max-height: 560px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0f172a;
+    }
+
+    /* Scrollbar internal halus untuk panel hasil pencarian */
+    .internal-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .internal-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .internal-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .internal-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.24s ease-out forwards; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- Kontainer Utama Terkunci Tepat 560px (Tanpa Header & Tanpa Footer) -->
+  <div id="app-shell" class="w-full max-w-4xl mx-auto h-[560px] max-h-[560px] p-2 sm:p-3 flex flex-col overflow-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- TAMPILAN 1: HALAMAN PENCARIAN AWAL (SEBELUM CEK NIM) — TINGGI 560PX   -->
+    <!-- ===================================================================== -->
+    <div id="initial-view" class="h-full bg-white rounded-[1.75rem] border border-slate-200/90 shadow-sm flex flex-col overflow-hidden fade-in">
+      <!-- Banner Utama -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-6 py-7 sm:py-8 text-center text-white relative overflow-hidden shrink-0">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#94a3b8 1px, transparent 1px); background-size: 16px 16px;"></div>
+        <div class="relative z-10 max-w-2xl mx-auto">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
+            </svg>
+            Portal Download Sertifikat
+          </span>
+          <h1 id="hero-event-title" class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-snug mb-2">
+            Kuliah Sabtu Pagi
+          </h1>
+          <p id="hero-event-subtitle" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl mx-auto">
+            Masukkan Nomor Induk Mahasiswa (NIM) anda pada kolom di bawah ini untuk mengetahui status kelayakan dalam memperoleh sertifikat kegiatan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Form Pencarian NIM & Panduan Ringkas -->
+      <div class="flex-1 px-5 sm:px-10 py-6 flex flex-col justify-between bg-white">
+        <form id="search-form-initial" class="max-w-xl w-full mx-auto my-auto">
+          <label for="nim-input-initial" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+            Nomor Induk Mahasiswa (NIM)
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+                </svg>
+              </div>
+              <input
+                type="text"
+                id="nim-input-initial"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="25"
+                required
+                placeholder="Ketik NIM lengkap Anda (tanpa spasi)..."
+                class="w-full pl-11 pr-9 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm sm:text-base font-bold text-slate-900 placeholder:text-slate-400 placeholder:font-medium focus:bg-white focus:outline-none focus:ring-4 focus:ring-slate-900/10 focus:border-slate-900 transition-all"
+              />
+              <button
+                type="button"
+                id="clear-initial-btn"
+                title="Bersihkan NIM"
+                class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+            <button
+              type="submit"
+              class="px-6 py-3.5 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold rounded-2xl shadow-md shadow-slate-900/15 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm shrink-0 cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span>Cek Status & Sertifikat</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Panduan Singkat 3 Langkah -->
+        <div class="max-w-2xl w-full mx-auto pt-3.5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] text-slate-500">
+          <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+            <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center shrink-0">1</span>
+            <span>Masukkan NIM terdaftar tanpa spasi atau titik.</span>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+            <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center shrink-0">2</span>
+            <span>Periksa status kelayakan & rekap kehadiran.</span>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+            <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center shrink-0">3</span>
+            <span>Unduh sertifikat resmi format PNG atau PDF.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAMPILAN 2: HASIL PENCARIAN (TETAP TERKUNCI 560PX + INTERNAL SCROLL)  -->
+    <!-- ===================================================================== -->
+    <div id="result-view" class="hidden h-full bg-white rounded-[1.75rem] border border-slate-200/90 shadow-sm flex flex-col overflow-hidden fade-in">
+      <!-- Bar Pencarian Ringkas Atas -->
+      <div class="px-4 sm:px-5 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <button
+          type="button"
+          id="back-to-initial-btn"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition-all cursor-pointer shrink-0"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>Cari NIM Lain</span>
+        </button>
+
+        <form id="search-form-compact" class="flex items-center gap-2 flex-1 max-w-md ml-auto">
+          <input
+            type="text"
+            id="nim-input-compact"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="25"
+            required
+            placeholder="Ketik NIM lainnya..."
+            class="w-full px-3.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs sm:text-sm font-bold text-white placeholder:text-slate-400 focus:bg-slate-700 focus:outline-none focus:border-emerald-400"
+          />
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shrink-0 cursor-pointer"
+          >
+            Cek NIM
+          </button>
+        </form>
+      </div>
+
+      <!-- Area Konten Hasil & Rekap Kehadiran (Scroll Halus di Dalam 560px) -->
+      <div id="result-scroll-pane" class="flex-1 overflow-y-auto internal-scroll p-4 sm:p-5 space-y-4 bg-slate-50/70">
+        <div id="status-result-box"></div>
+        <div id="attendance-result-box"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden max-w-xs bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold"></div>
+
+  <!-- Firebase Modular SDK v11.6.1 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // GANTI KONFIGURASI DI BAWAH DENGAN FIREBASE PROYEK KULIAH SABTU PAGI ANDA
+    // =========================================================================
+    const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDUmbcs0T79jvnd_UbiZYjrDoNePx4titU",
+  authDomain: "sertifikat-ksp-2026.firebaseapp.com",
+  projectId: "sertifikat-ksp-2026",
+  storageBucket: "sertifikat-ksp-2026.firebasestorage.app",
+  messagingSenderId: "403216432010",
+  appId: "1:403216432010:web:cca4b30cd6d38bd3c56673",
+    };
+
+    const app = initializeApp(DEFAULT_FIREBASE_CONFIG);
+    const db = getFirestore(app);
+
+    // Mengunci tinggi iframe parent WordPress tepat di 560px
+    function lockParentIframeHeight() {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "RESIZE_SERTIFIKAT_FRAME", height: 560 }, "*");
+        }
+      } catch (_) {}
+    }
+
+    // Konfigurasi Default Desain Sertifikat
+    let templateConfig = {
+      eventTitle: "Kuliah Sabtu Pagi",
+      eventSubtitle: "Masukkan Nomor Induk Mahasiswa (NIM) anda pada kolom di bawah ini untuk mengetahui status kelayakan dalam memperoleh sertifikat kegiatan.",
+      templateUrl: "./template.png",
+      templateBase64: "",
+      fontUrl: "",
+      fontFamily: "Playfair Display",
+      nameConfig: { x: 50, y: 49, fontSize: 68, color: "#0f172a", fontWeight: "700", align: "center" },
+      nimConfig: { x: 50, y: 56, fontSize: 30, color: "#334155", fontWeight: "600", align: "center" },
+      predikatConfig: { x: 50, y: 63, fontSize: 32, color: "#047857", fontWeight: "700", align: "center" },
+      nomorConfig: { x: 50, y: 36, fontSize: 24, color: "#475569", fontWeight: "600", align: "center" }
+    };
+
+    let customFontLoadedName = null;
+    let currentStudent = null;
+
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({
+        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+      }[c]));
+    }
+
+    function normalizeNim(raw) {
+      return String(raw == null ? "" : raw).trim().replace(/[^a-zA-Z0-9]/g, "");
+    }
+
+    function showToast(msg, isError = false) {
+      const box = document.getElementById("toast-box");
+      box.textContent = msg;
+      box.className = `fixed bottom-4 right-4 z-50 max-w-xs px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold fade-in ${
+        isError ? "bg-red-600 text-white" : "bg-slate-900 text-white"
+      }`;
+      box.classList.remove("hidden");
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add("hidden"), 3400);
+    }
+
+    async function ensureCustomFont(fontUrl) {
+      if (!fontUrl || customFontLoadedName) return;
+      try {
+        const fontName = "CustomCertFont";
+        const face = new FontFace(fontName, `url(${fontUrl})`);
+        const loaded = await face.load();
+        document.fonts.add(loaded);
+        customFontLoadedName = fontName;
+      } catch (_) {}
+    }
+
+    // Muat pengaturan tata letak sertifikat dengan cache sessionStorage (hemat kuota reads)
+    async function loadCertificateSettings() {
+      try {
+        const cacheKey = "ksp_tpl_settings_v1";
+        const cachedRaw = sessionStorage.getItem(cacheKey);
+        let data = null;
+
+        if (cachedRaw) {
+          data = JSON.parse(cachedRaw);
+        } else {
+          let snap = await getDoc(doc(db, "settings", "certificate_template"));
+          if (!snap.exists()) {
+            snap = await getDoc(doc(db, "settings", "template"));
+          }
+          if (snap.exists()) {
+            data = snap.data();
+            try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch (_) {}
+          }
+        }
+
+        if (data) {
+          templateConfig = {
+            ...templateConfig,
+            ...data,
+            eventTitle: data.eventTitle || "Kuliah Sabtu Pagi",
+            eventSubtitle: data.eventSubtitle || "Masukkan Nomor Induk Mahasiswa (NIM) anda pada kolom di bawah ini untuk mengetahui status kelayakan dalam memperoleh sertifikat kegiatan.",
+            nameConfig: { ...templateConfig.nameConfig, ...(data.nameConfig || {}) },
+            nimConfig: { ...templateConfig.nimConfig, ...(data.nimConfig || {}) },
+            predikatConfig: { ...templateConfig.predikatConfig, ...(data.predikatConfig || {}) },
+            nomorConfig: { ...templateConfig.nomorConfig, ...(data.nomorConfig || {}) }
+          };
+
+          document.getElementById("hero-event-title").textContent = templateConfig.eventTitle;
+          document.getElementById("hero-event-subtitle").textContent = templateConfig.eventSubtitle;
+
+          if (templateConfig.fontUrl) {
+            await ensureCustomFont(templateConfig.fontUrl);
+          }
+        }
+      } catch (err) {
+        console.warn("Menggunakan konfigurasi bawaan:", err);
+      }
+    }
+
+    function loadImageSafe(src) {
+      return new Promise((resolve, reject) => {
+        if (!src) return reject(new Error("Empty image source"));
+        const img = new Image();
+        if (!src.startsWith("data:") && !src.startsWith("./") && !src.startsWith("/")) {
+          img.crossOrigin = "anonymous";
+        }
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("Image load failed"));
+        img.src = src;
+      });
+    }
+
+    function drawDefaultVectorBackground(ctx, w, h) {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 24;
+      ctx.strokeRect(48, 48, w - 96, h - 96);
+
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(78, 78, w - 156, h - 156);
+
+      ctx.fillStyle = "#0f172a";
+      const corner = 44;
+      [[48, 48], [w - 48 - corner, 48], [48, h - 48 - corner], [w - 48 - corner, h - 48 - corner]].forEach(([cx, cy]) => {
+        ctx.fillRect(cx, cy, corner, corner);
+      });
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#047857";
+      ctx.font = "700 28px 'Plus Jakarta Sans', Inter, sans-serif";
+      ctx.fillText("SERTIFIKAT PENGHARGAAN & KELULUSAN", w / 2, 235);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "800 54px 'Playfair Display', Georgia, serif";
+      ctx.fillText(templateConfig.eventTitle || "Kuliah Sabtu Pagi", w / 2, 315);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "500 28px 'Plus Jakarta Sans', Inter, sans-serif";
+      ctx.fillText("Diberikan dengan bangga kepada:", w / 2, 560);
+
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - 240, h - 220);
+      ctx.lineTo(w / 2 + 240, h - 220);
+      ctx.stroke();
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 24px 'Plus Jakarta Sans', Inter, sans-serif";
+      ctx.fillText("Panitia Pelaksana Kuliah Sabtu Pagi", w / 2, h - 175);
+    }
+
+    // Off-screen Canvas Generator 2000x1414 (mencetak NIM tanpa awalan "NIM:")
+    async function generateOffscreenCertificateCanvas(student) {
+      await document.fonts.ready;
+
+      const canvas = document.createElement("canvas");
+      const W = 2000;
+      const H = 1414;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      let bgDrawn = false;
+      const sources = [templateConfig.templateBase64, templateConfig.templateUrl, "./template.png"].filter(Boolean);
+      for (const src of sources) {
+        try {
+          const img = await loadImageSafe(src);
+          ctx.drawImage(img, 0, 0, W, H);
+          bgDrawn = true;
+          break;
+        } catch (_) {}
+      }
+
+      if (!bgDrawn) {
+        drawDefaultVectorBackground(ctx, W, H);
+      }
+
+      const activeFont = customFontLoadedName || templateConfig.fontFamily || "Playfair Display";
+
+      function drawField(text, cfg, isName = false) {
+        if (!text) return;
+        const x = (Number(cfg.x ?? 50) / 100) * W;
+        const y = (Number(cfg.y ?? 50) / 100) * H;
+        let fontSize = Number(cfg.fontSize || 48);
+        const weight = cfg.fontWeight || "700";
+        const family = isName ? `'${activeFont}', 'Playfair Display', Georgia, serif` : `'Plus Jakarta Sans', 'Inter', sans-serif`;
+
+        ctx.textAlign = cfg.align || "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = cfg.color || "#0f172a";
+
+        ctx.font = `${weight} ${fontSize}px ${family}`;
+        const maxWidth = W * 0.82;
+        while (ctx.measureText(text).width > maxWidth && fontSize > 22) {
+          fontSize -= 2;
+          ctx.font = `${weight} ${fontSize}px ${family}`;
+        }
+
+        ctx.fillText(text, x, y);
+      }
+
+      if (student.no_sertifikat) {
+        drawField(student.no_sertifikat, templateConfig.nomorConfig, false);
+      }
+      drawField(student.nama || "", templateConfig.nameConfig, true);
+      drawField(String(student.nim || ""), templateConfig.nimConfig, false);
+      if (student.predikat) {
+        drawField(student.predikat, templateConfig.predikatConfig, false);
+      }
+
+      return canvas;
+    }
+
+    async function trackDownloadCount(nim) {
+      if (!nim || !currentStudent || currentStudent._counted) return;
+      currentStudent._counted = true;
+      try {
+        await updateDoc(doc(db, "students", String(nim)), {
+          downloaded: increment(1)
+        });
+      } catch (_) {}
+    }
+
+    async function handleDownloadPNG(btn) {
+      if (!currentStudent) return;
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span>Menyiapkan PNG...</span>`;
+      try {
+        const canvas = await generateOffscreenCertificateCanvas(currentStudent);
+        const dataUrl = canvas.toDataURL("image/png", 1.0);
+        const link = document.createElement("a");
+        const safeName = (currentStudent.nama || "Mahasiswa").replace(/[^a-zA-Z0-9_-]/g, "_");
+        link.download = `Sertifikat_KSP_${currentStudent.nim}_${safeName}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("Sertifikat PNG berhasil diunduh!");
+        trackDownloadCount(currentStudent.nim);
+      } catch (err) {
+        showToast("Gagal membuat file PNG.", true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    async function handleDownloadPDF(btn) {
+      if (!currentStudent) return;
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span>Menyiapkan PDF...</span>`;
+      try {
+        const canvas = await generateOffscreenCertificateCanvas(currentStudent);
+        const { jsPDF } = window.jspdf;
+        const imgData = canvas.toDataURL("image/jpeg", 0.96);
+        const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+        const pdfW = pdf.internal.pageSize.getWidth();
+        const pdfH = pdf.internal.pageSize.getHeight();
+        pdf.addImage(imgData, "JPEG", 0, 0, pdfW, pdfH);
+        const safeName = (currentStudent.nama || "Mahasiswa").replace(/[^a-zA-Z0-9_-]/g, "_");
+        pdf.save(`Sertifikat_KSP_${currentStudent.nim}_${safeName}.pdf`);
+        showToast("Sertifikat PDF berhasil diunduh!");
+        trackDownloadCount(currentStudent.nim);
+      } catch (err) {
+        showToast("Gagal membuat file PDF.", true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    // =========================================================================
+    // INTEGRASI REKAP KEHADIRAN (MKWK / KULIAH SABTU PAGI)
+    // =========================================================================
+    const BULAN_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    const HARI_ID = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+
+    function formatTanggalIndo(s) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
+      if (!m) return esc(s);
+      const d = new Date(+m[1], +m[2] - 1, +m[3]);
+      return `${HARI_ID[d.getDay()]}, ${+m[3]} ${BULAN_ID[+m[2] - 1]} ${m[1]}`;
+    }
+
+    function renderChipStatusMkwk(p) {
+      const cls = "text-[9px] sm:text-[10px] px-2.5 py-1 rounded-md uppercase font-extrabold tracking-tight inline-block";
+      switch (p.status) {
+        case "offline": {
+          const w = /^#[0-9a-fA-F]{6}$/.test(p.warna || "") ? p.warna : "#475569";
+          const dur = p.durasi != null ? ` · ${esc(p.durasi)} mnt` : "";
+          return `<span class="${cls} text-white" style="background:${w}">${esc((p.simbol ? p.simbol + " " : "") + (p.kategori || "Hadir offline"))}${dur}</span>`
+            + (p.ada_online ? `<br><span class="bg-blue-50 text-blue-600 border border-blue-100 mt-1 ${cls}">ONLINE JUGA</span>` : "");
+        }
+        case "online":
+          return `<span class="bg-blue-50 text-blue-600 border border-blue-100 ${cls}">TERDATA ONLINE</span>`;
+        case "tidak_sah":
+          return `<span class="bg-red-50 text-red-600 border border-red-200 ${cls}">TIDAK TERVALIDASI</span>`;
+        case "tidak_lengkap":
+          return `<span class="bg-amber-50 text-amber-700 border border-amber-200 ${cls}">TIDAK LENGKAP</span>`;
+        case "tidak_dihitung":
+          return `<span class="bg-slate-100 text-slate-500 border border-slate-200 ${cls}">TIDAK DIHITUNG</span>`;
+        case "belum":
+          return `<span class="text-slate-400 italic text-[11px] font-medium">Belum berlangsung</span>`;
+        default:
+          return `<span class="text-slate-400 italic text-[11px] font-medium">Belum tercatat</span>`;
+      }
+    }
+
+    function renderKartuKajianMkwk(k, tampilNilai) {
+      const badge = k.tuntas
+        ? `<span class="bg-emerald-500 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Terpenuhi</span>`
+        : `<span class="bg-amber-500 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Belum Terpenuhi</span>`;
+
+      let html = `
+        <div class="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
+          <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap gap-2 justify-between items-center bg-slate-50/80">
+            <div>
+              <h4 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">${esc(k.nama)}</h4>
+              ${k.level ? `<p class="text-[10px] text-slate-400 font-bold">${esc(k.level)}</p>` : ""}
+            </div>
+            ${badge}
+          </div>
+          <div class="p-4">
+            <div class="grid grid-cols-2 ${tampilNilai ? "sm:grid-cols-3" : ""} gap-2.5 mb-3.5">
+              <div class="bg-emerald-50/70 border border-emerald-100 p-3 rounded-xl text-center">
+                <p class="text-[9px] font-extrabold text-emerald-600 uppercase tracking-widest mb-1">SESI OFFLINE</p>
+                <p class="text-xl font-black text-emerald-700 leading-none">${esc(k.jml_offline)} <span class="text-xs font-semibold opacity-50">/ ${esc(k.target_offline)}</span></p>
+              </div>
+              <div class="bg-blue-50/70 border border-blue-100 p-3 rounded-xl text-center">
+                <p class="text-[9px] font-extrabold text-blue-500 uppercase tracking-widest mb-1">SESI ONLINE</p>
+                <p class="text-xl font-black text-blue-700 leading-none">${esc(k.jml_online)} <span class="text-xs font-semibold opacity-50">/ ${esc(k.target_online)}</span></p>
+              </div>
+              ${tampilNilai && k.nilai != null ? `
+                <div class="col-span-2 sm:col-span-1 bg-slate-100 border border-slate-200 p-3 rounded-xl text-center">
+                  <p class="text-[9px] font-extrabold text-slate-500 uppercase tracking-widest mb-1">NILAI</p>
+                  <p class="text-xl font-black text-slate-700 leading-none">${esc(k.nilai)}</p>
+                </div>` : ""}
+            </div>
+
+            ${!k.tuntas && k.keterangan ? `
+              <div class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 mb-3.5">
+                ⚠️ Yang masih kurang: ${esc(k.keterangan)}
+              </div>` : ""}
+
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead>
+                  <tr class="text-slate-400 border-b border-slate-100 text-[9px] font-extrabold uppercase tracking-widest">
+                    <th class="px-1.5 py-2 text-left">PERTEMUAN</th>
+                    <th class="px-1.5 py-2 text-right">STATUS</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+      `;
+
+      if (!k.pertemuan || !k.pertemuan.length) {
+        html += `<tr><td colspan="2" class="px-1.5 py-4 text-center text-slate-400 italic text-xs">Jadwal pertemuan belum tersedia.</td></tr>`;
+      } else {
+        k.pertemuan.forEach(p => {
+          html += `
+            <tr>
+              <td class="px-1.5 py-2.5 align-top">
+                <p class="text-slate-800 font-bold text-xs">${esc(p.urutan)}. ${formatTanggalIndo(p.tanggal)}</p>
+                <p class="text-[9px] font-extrabold uppercase tracking-wider ${p.jadwal === "offline" ? "text-emerald-600" : "text-blue-500"}">
+                  Jadwal Anda: ${p.jadwal === "offline" ? "Offline" : "Online"}
+                </p>
+                ${p.catatan ? `<p class="text-[10px] ${p.status === "tidak_sah" || p.peringatan ? "text-red-600 font-semibold" : "text-slate-400 italic"} mt-0.5 leading-snug max-w-md">${esc(p.catatan)}</p>` : ""}
+              </td>
+              <td class="px-1.5 py-2.5 text-right align-top">${renderChipStatusMkwk(p)}</td>
+            </tr>
+          `;
+        });
+      }
+
+      (k.kompensasi || []).forEach(c => {
+        html += `
+          <tr class="bg-purple-50/70">
+            <td class="px-1.5 py-2.5 text-purple-700 font-bold text-xs">[KOMPENSASI ${c.jenis === "offline" ? "OFFLINE" : "ONLINE"}]</td>
+            <td class="px-1.5 py-2.5 text-right">
+              <span class="bg-purple-100 text-purple-700 border border-purple-200 text-[9px] px-2.5 py-1 rounded-md font-extrabold inline-block">
+                ✓ ${esc(c.ket)}
+              </span>
+            </td>
+          </tr>
+        `;
+      });
+
+      html += `</tbody></table></div></div></div>`;
+      return html;
+    }
+
+    function parseFirestoreRekapString(raw) {
+      if (!raw || typeof raw !== "string") return [];
+      return raw.split(";;").map(item => item.trim()).filter(Boolean).map(item => {
+        const parts = item.split("|").map(s => s.trim());
+        return {
+          tanggal: parts[0] || "",
+          jadwal: parts[1] || "",
+          status: parts[2] || "",
+          catatan: parts[3] || ""
+        };
+      });
+    }
+
+    async function loadAndRenderAttendance(nim, studentDoc) {
+      const container = document.getElementById("attendance-result-box");
+      container.innerHTML = `
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 flex items-center justify-center gap-2.5 text-xs font-bold text-slate-500">
+          <div class="w-4 h-4 border-2 border-blue-600/25 border-t-blue-600 rounded-full animate-spin"></div>
+          <span>Memuat rekap kehadiran Kuliah Sabtu Pagi...</span>
+        </div>
+      `;
+
+      // 1. Coba fetch otomatis ke cek.php MKWK
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
+        const res = await fetch(`https://mkwk.org/rekapan/cek.php?nim=${encodeURIComponent(nim)}`, {
+          cache: "no-store",
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (res.ok) {
+          const j = await res.json();
+          if (j && j.status === "ok" && j.data && Array.isArray(j.data.kajian)) {
+            const s = j.data;
+            const tampilNilai = s.kajian.some(k => k.nilai != null);
+            container.innerHTML = `
+              <div class="space-y-3 fade-in">
+                <div class="flex items-center justify-between px-1">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Rekap Kehadiran (MKWK)</h3>
+                  <a href="https://mkwk.org/rekapan/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-600 hover:underline">
+                    Portal MKWK ↗
+                  </a>
+                </div>
+                <div class="grid grid-cols-1 ${s.kajian.length > 1 ? "md:grid-cols-2" : ""} gap-3">
+                  ${s.kajian.map(k => renderKartuKajianMkwk(k, tampilNilai)).join("")}
+                </div>
+              </div>
+            `;
+            return;
+          }
+        }
+      } catch (_) {}
+
+      // 2. Fallback: Data rekap dari Firestore + Tautan ke mkwk.org/rekapan
+      const manualRows = parseFirestoreRekapString(studentDoc?.rekap_kehadiran || "");
+      const arrayRows = Array.isArray(studentDoc?.riwayat) ? studentDoc.riwayat : (Array.isArray(studentDoc?.kehadiran) ? studentDoc.kehadiran : []);
+
+      let fallbackHtml = `
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Rekap Kehadiran Kuliah Sabtu Pagi</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">
+                Cek rincian kehadiran sesi offline & online Anda pada portal presensi MKWK.
+              </p>
+            </div>
+            <a
+              href="https://mkwk.org/rekapan/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-all shrink-0"
+            >
+              <span>Cek Presensi di Portal MKWK</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+      `;
+
+      if (arrayRows.length > 0) {
+        fallbackHtml += `
+          <div class="divide-y divide-slate-100 mt-3 pt-2 border-t border-slate-100">
+            ${arrayRows.map((item, idx) => {
+              const title = typeof item === "string" ? item : (item.judul || item.materi || item.tanggal || `Pertemuan ${idx + 1}`);
+              const status = typeof item === "object" ? (item.status || "Hadir") : "Tercatat";
+              return `
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <p class="text-xs font-bold text-slate-800">${idx + 1}. ${esc(title)}</p>
+                  <span class="text-[9px] font-extrabold uppercase px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    ${esc(status)}
+                  </span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (manualRows.length > 0) {
+        fallbackHtml += `
+          <div class="divide-y divide-slate-100 mt-3 pt-2 border-t border-slate-100">
+            ${manualRows.map((row, idx) => {
+              const isOffline = /offline/i.test(row.status);
+              return `
+                <div class="py-2.5 flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">${idx + 1}. ${esc(row.tanggal)}</p>
+                    ${row.jadwal ? `<p class="text-[9px] font-extrabold uppercase tracking-wider ${/offline/i.test(row.jadwal) ? "text-emerald-600" : "text-blue-500"}">${esc(row.jadwal)}</p>` : ""}
+                    ${row.catatan ? `<p class="text-[10px] text-slate-400 italic mt-0.5 max-w-md">${esc(row.catatan)}</p>` : ""}
+                  </div>
+                  <span class="text-[9px] font-extrabold uppercase px-2.5 py-1 rounded-md ${
+                    isOffline ? "bg-slate-600 text-white" : "bg-blue-50 text-blue-600 border border-blue-100"
+                  }">
+                    ${esc(row.status)}
+                  </span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      fallbackHtml += `</div>`;
+      container.innerHTML = fallbackHtml;
+    }
+
+    // =========================================================================
+    // EKSEKUSI PENCARIAN NIM (1 READ SAJA PER NIM — HEMAT KUOTA)
+    // =========================================================================
+    function switchToResultView(nimValue) {
+      document.getElementById("initial-view").classList.add("hidden");
+      document.getElementById("result-view").classList.remove("hidden");
+      document.getElementById("nim-input-compact").value = nimValue;
+      document.getElementById("result-scroll-pane").scrollTop = 0;
+      lockParentIframeHeight();
+    }
+
+    function switchToInitialView() {
+      document.getElementById("result-view").classList.add("hidden");
+      document.getElementById("initial-view").classList.remove("hidden");
+      const initInput = document.getElementById("nim-input-initial");
+      initInput.value = "";
+      document.getElementById("clear-initial-btn").classList.add("hidden");
+      initInput.focus();
+      currentStudent = null;
+      lockParentIframeHeight();
+    }
+
+    async function executeNimLookup(rawNim) {
+      const cleanNim = normalizeNim(rawNim);
+      if (!cleanNim) return;
+
+      switchToResultView(cleanNim);
+      currentStudent = null;
+
+      const statusBox = document.getElementById("status-result-box");
+      const attendanceBox = document.getElementById("attendance-result-box");
+      attendanceBox.innerHTML = "";
+
+      statusBox.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center">
+          <div class="w-8 h-8 border-4 border-slate-900/15 border-t-slate-900 rounded-full animate-spin mx-auto mb-3"></div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Memeriksa Data NIM ${esc(cleanNim)}...</p>
+        </div>
+      `;
+
+      try {
+        const attendancePromise = loadAndRenderAttendance(cleanNim, null);
+        const docSnap = await getDoc(doc(db, "students", cleanNim));
+
+        if (!docSnap.exists()) {
+          statusBox.innerHTML = `
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 fade-in">
+              <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-red-900">NIM ${esc(cleanNim)} Tidak Ditemukan</h3>
+                <p class="text-xs text-red-700 mt-1 leading-relaxed">
+                  Pastikan digit NIM Anda sudah diketik dengan benar tanpa spasi atau tanda baca. Jika Anda terdaftar sebagai peserta kegiatan namun NIM tidak ditemukan, silakan hubungi panitia pelaksana.
+                </p>
+              </div>
+            </div>
+          `;
+          await attendancePromise;
+          return;
+        }
+
+        const data = docSnap.data();
+        const student = {
+          nim: data.nim || cleanNim,
+          nama: data.nama || "Mahasiswa",
+          berhak: data.berhak === true || String(data.status || "").toLowerCase() === "berhak",
+          predikat: data.predikat || "Peserta Aktif",
+          no_sertifikat: data.no_sertifikat || "",
+          alasan_kendala: data.alasan_kendala || "",
+          rekap_kehadiran: data.rekap_kehadiran || "",
+          riwayat: data.riwayat || null,
+          kehadiran: data.kehadiran || null
+        };
+        currentStudent = student;
+
+        if (student.rekap_kehadiran || student.riwayat || student.kehadiran) {
+          loadAndRenderAttendance(cleanNim, student);
+        }
+
+        if (!student.berhak) {
+          statusBox.innerHTML = `
+            <div class="bg-white border-2 border-amber-300 rounded-2xl overflow-hidden shadow-xs fade-in">
+              <div class="bg-amber-50 px-4 sm:px-5 py-3.5 border-b border-amber-200/80 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block text-[9px] font-extrabold uppercase tracking-widest text-amber-800 bg-amber-200/80 px-2 py-0.5 rounded-md mb-0.5">
+                    Status: Belum Memenuhi Syarat
+                  </span>
+                  <h3 class="text-sm sm:text-base font-black text-slate-900 leading-tight">${esc(student.nama)}</h3>
+                  <p class="text-[11px] font-bold text-slate-500">${esc(student.nim)}</p>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5">
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 mb-0.5">Keterangan Penerbitan Sertifikat:</p>
+                  <p class="text-xs font-semibold text-slate-800 leading-relaxed">
+                    ${student.alasan_kendala
+                      ? esc(student.alasan_kendala)
+                      : "Sertifikat Anda belum dapat diterbitkan karena syarat minimal kehadiran kegiatan atau evaluasi belum terpenuhi."}
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        statusBox.innerHTML = `
+          <div class="bg-white border border-emerald-200 rounded-2xl overflow-hidden shadow-xs fade-in">
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-4 sm:px-5 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block text-[9px] font-extrabold uppercase tracking-widest bg-white/20 px-2 py-0.5 rounded-md mb-0.5">
+                    Terverifikasi • Berhak Menerima Sertifikat
+                  </span>
+                  <h3 class="text-base sm:text-lg font-black tracking-tight leading-tight">${esc(student.nama)}</h3>
+                </div>
+              </div>
+              <div class="text-left sm:text-right text-[11px] bg-black/15 px-3 py-2 rounded-xl">
+                <p class="font-black tracking-wide">${esc(student.nim)}</p>
+                <p class="text-emerald-100 font-semibold">Predikat: ${esc(student.predikat)}</p>
+                ${student.no_sertifikat ? `<p class="text-[10px] text-emerald-200">No: ${esc(student.no_sertifikat)}</p>` : ""}
+              </div>
+            </div>
+
+            <div class="p-4 bg-emerald-50/40 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p class="text-[11px] font-semibold text-slate-600">
+                Sertifikat siap diunduh dalam format gambar atau dokumen siap cetak:
+              </p>
+              <div class="w-full sm:w-auto grid grid-cols-2 gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  id="btn-download-png"
+                  class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  <span>Unduh Sertifikat (PNG)</span>
+                </button>
+                <button
+                  type="button"
+                  id="btn-download-pdf"
+                  class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  <span>Unduh PDF</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const btnPng = document.getElementById("btn-download-png");
+        const btnPdf = document.getElementById("btn-download-pdf");
+        btnPng.addEventListener("click", () => handleDownloadPNG(btnPng));
+        btnPdf.addEventListener("click", () => handleDownloadPDF(btnPdf));
+
+      } catch (err) {
+        console.error(err);
+        statusBox.innerHTML = `
+          <div class="bg-red-50 border border-red-200 rounded-2xl p-4 text-center text-xs font-bold text-red-700">
+            Terjadi gangguan saat mengambil data dari server. Silakan coba lagi.
+          </div>
+        `;
+      }
+    }
+
+    // Event Listeners
+    const initInput = document.getElementById("nim-input-initial");
+    const clearInitBtn = document.getElementById("clear-initial-btn");
+
+    initInput.addEventListener("input", () => {
+      if (initInput.value.trim()) clearInitBtn.classList.remove("hidden");
+      else clearInitBtn.classList.add("hidden");
+    });
+
+    clearInitBtn.addEventListener("click", () => {
+      initInput.value = "";
+      clearInitBtn.classList.add("hidden");
+      initInput.focus();
+    });
+
+    document.getElementById("search-form-initial").addEventListener("submit", (e) => {
+      e.preventDefault();
+      executeNimLookup(initInput.value);
+    });
+
+    document.getElementById("search-form-compact").addEventListener("submit", (e) => {
+      e.preventDefault();
+      executeNimLookup(document.getElementById("nim-input-compact").value);
+    });
+
+    document.getElementById("back-to-initial-btn").addEventListener("click", switchToInitialView);
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      lockParentIframeHeight();
+      await loadCertificateSettings();
+      const params = new URLSearchParams(window.location.search);
+      const urlNim = params.get("nim");
+      if (urlNim) {
+        executeNimLookup(urlNim);
+      }
+    });
+  </script>
+</body>
+</html>
